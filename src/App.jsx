@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import {SidebarToggle} from './icons/SidebarToggle'
 
 function App() {
 
@@ -13,22 +14,44 @@ function App() {
   )
 }
 
-function SideBar(sidebarOpen,setSidebarOpen){
-  return <div className="w-96 h-screen bg-red-100"></div>
+
+
+function SideBar({sidebarOpen,setSidebarOpen}){
+
+  if(sidebarOpen){
+  return <div className="w-96 h-screen bg-red-100">
+    <div>
+      <div className='cursor-pointer hover:bg-slate-200' onClick={()=>{
+        setSidebarOpen(!sidebarOpen)
+      }}>
+        <SidebarToggle/>
+      </div>
+    </div>
+  </div>
+  }
+  else{
+    return <div className='fixed top-0 left-0'>
+      <div className='cursor-pointer hover:bg-slate-200' onClick={()=>{
+        setSidebarOpen(!sidebarOpen)
+      }}>
+        <SidebarToggle/>
+      </div>
+    </div>
+  }
 }
 
 function MainContent(){
   return <div className="w-full">
-    <div className="h-44 bg-black "></div>
+    <div className="h-44 bg-black hidden md:block"></div>
 
     <div className='grid grid-cols-10 gap-8 p-8'>
-      <div className="h-72 rounded-2xl shadow-lg bg-red-200 col-span-2 -translate-y-24">
+      <div className="h-72 rounded-2xl shadow-lg bg-red-200 md:col-span-2 col-span-10 -translate-y-24 hidden md:block">
 
       </div>
-      <div className="h-96 rounded-2xl shadow-lg bg-green-200 col-span-5">
+      <div className="h-96 rounded-2xl shadow-lg bg-green-200 md:col-span-5 col-span-10">
 
       </div>
-      <div className="h-96 rounded-2xl shadow-lg bg-yellow-200 col-span-3">
+      <div className="h-96 rounded-2xl shadow-lg bg-yellow-200 md:col-span-3 col-span-10">
 
       </div>
     </div>

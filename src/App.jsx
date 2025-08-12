@@ -1,10 +1,26 @@
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import './App.css'
 import {SidebarToggle} from './icons/SidebarToggle'
+import { useMediaQuery } from "react-responsive";
+import { query } from 'express'
+
 
 function App() {
 
   const [sidebarOpen,setSidebarOpen]=useState(true);
+
+  //study more about this later
+  const isDesktop=useMediaQuery({query:"(min-width:768px)"})
+  
+  useEffect(() => {
+  if (!isDesktop) {
+    setSidebarOpen(false);
+  } else {
+    setSidebarOpen(true);
+  }
+}, [isDesktop]);
+
+
 
   return (
     <div className="min-h-screen flex">

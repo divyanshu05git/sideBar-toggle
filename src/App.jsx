@@ -1,24 +1,36 @@
 import { useState,useEffect } from 'react'
 import './App.css'
 import {SidebarToggle} from './icons/SidebarToggle'
-import { useMediaQuery } from "react-responsive";
-import { query } from 'express'
+const useMediaQuery = (query) => {
+  const [matches, setMatches] = useState(false);
 
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    if (media.matches !== matches) {
+      setMatches(media.matches);
+    }
+    const listener = () => setMatches(media.matches);
+    media.addListener(listener);
+    return () => media.removeListener(listener);
+  }, [matches, query]);
+
+  return matches;
+};
 
 function App() {
 
   const [sidebarOpen,setSidebarOpen]=useState(true);
 
   //study more about this later
-  const isDesktop=useMediaQuery({query:"(min-width:768px)"})
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   
   useEffect(() => {
-  if (!isDesktop) {
-    setSidebarOpen(false);
-  } else {
-    setSidebarOpen(true);
-  }
-}, [isDesktop]);
+    if (isDesktop == false) {
+      setSidebarOpen(false)
+    } else {
+      setSidebarOpen(true)
+    }
+  }, [isDesktop])
 
 
 
